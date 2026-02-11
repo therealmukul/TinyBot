@@ -1,0 +1,40 @@
+[project]
+name = "tinybot"
+version = "0.1.0"
+description = "A lightweight personal AI agent running in Apple Containers"
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk>=0.1.30",
+    "pyyaml>=6.0",
+    "prompt-toolkit>=3.0",
+    "rich>=13.0",
+    "anyio>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+tinybot = "tinybot.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
