@@ -1,6 +1,6 @@
 # TinyBot
 
-A lightweight personal AI agent that runs inside an Apple Container. Thin Python wrapper around the [Claude Agent SDK](https://pypi.org/project/claude-agent-sdk/) — simple enough to read end-to-end in an afternoon.
+A lightweight personal AI agent that runs inside a Docker container. Thin Python wrapper around the [Claude Agent SDK](https://pypi.org/project/claude-agent-sdk/) — simple enough to read end-to-end in an afternoon.
 
 ## What it does
 
@@ -9,11 +9,49 @@ TinyBot gives you a conversational AI assistant with:
 - File operations (read, write, edit)
 - Shell command execution
 - Web search and fetch
-- All running inside an isolated Linux micro-VM (Apple Container), so auto-approve permissions are safe
+- All running inside an isolated container, so auto-approve permissions are safe
+
+## Prerequisites
+
+### Docker
+
+TinyBot runs inside a Docker container. If you don't have Docker installed:
+
+**macOS (Colima — lightweight, recommended):**
+
+```bash
+brew install docker colima
+colima start
+```
+
+**macOS (Docker Desktop):**
+
+Download from [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/) and follow the installer.
+
+**Linux:**
+
+```bash
+# Ubuntu/Debian
+sudo apt-get update && sudo apt-get install -y docker.io
+sudo systemctl start docker
+
+# Add yourself to the docker group (avoids needing sudo)
+sudo usermod -aG docker $USER
+```
+
+Verify it works: `docker info`
+
+### API key
+
+You need an Anthropic API key. Set it in your shell:
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+```
 
 ## Quick start
 
-### Local development
+### Local development (no Docker needed)
 
 ```bash
 # Clone and set up
@@ -29,7 +67,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 python -m tinybot
 ```
 
-### Inside an Apple Container
+### With Docker
 
 ```bash
 # Build the container image
@@ -43,6 +81,9 @@ python -m tinybot
 
 # Daemon mode
 ./scripts/run-daemon.sh
+
+# Shell into a running container
+./scripts/shell.sh
 ```
 
 ## Usage
@@ -127,4 +168,4 @@ ruff check src/ tests/
 
 ## Security model
 
-The Apple Container is the security boundary. TinyBot runs with full auto-approve permissions *inside* the container, but can only access the host through the mounted `/workspace` volume. The container can be destroyed and recreated at any time.
+The Docker container is the security boundary. TinyBot runs with full auto-approve permissions *inside* the container, but can only access the host through the mounted `/workspace` volume. The container can be destroyed and recreated at any time.

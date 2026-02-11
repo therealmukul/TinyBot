@@ -5,7 +5,7 @@ set -euo pipefail
 WORKSPACE="${TINYBOT_WORKSPACE:-$HOME/tinybot-workspace}"
 mkdir -p "$WORKSPACE"
 
-container run -d \
+docker run -d \
   --name tinybot \
   -v "$WORKSPACE:/workspace" \
   -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
